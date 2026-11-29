@@ -16,7 +16,6 @@
 - [角色与权限](#角色与权限)
 - [数据存在哪](#数据存在哪)
 - [部署到服务器](#部署到服务器)
-- [每天 21:00 自动汇总](#每天-2100-自动汇总)
 - [目录结构](#目录结构)
 - [常见问题](#常见问题)
 - [安全须知](#安全须知)
@@ -137,21 +136,6 @@ sudo systemctl daemon-reload && sudo systemctl enable --now lymtrix
 
 ---
 
-## 每天 21:00 自动汇总
-
-`digest.py` 把当天所有日志汇总成一份日报：
-
-```bash
-python digest.py --dry            # 只打印，不推送
-python digest.py                  # 推送 / 落盘
-python digest.py --date 2026-11-26   # 补历史某天
-```
-
-- 配了群机器人 Webhook（`config.json` → `digest.webhook`）就推到群里；
-- 没配就落到 `日报/YYYY-MM-DD.md`，页面里「历史日报」可直接查看；
-- 定时：Linux 用 cron / systemd timer，Windows 用「每日汇总.bat」加计划任务，每天 21:00 跑一次。
-
----
 
 ## 目录结构
 
