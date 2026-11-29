@@ -33,6 +33,10 @@
 | --- | --- | --- |
 | ![手机](docs/screenshots/03-home-mobile.png) | ![日志删除](docs/screenshots/04-log-delete.png) | ![历史日报](docs/screenshots/05-digest.png) |
 
+窄屏下导航不换行、标签条可横向滑动：
+
+![窄屏导航](docs/screenshots/06-mobile-nav.png)
+
 ---
 
 ## 五个页面
