@@ -1,0 +1,35 @@
+# LYMTRIX 团队工作台 —— systemd 服务模板
+#
+# 装之前改这 3 处，改完：
+#   sudo cp 部署/lymtrix.service /etc/systemd/system/lymtrix.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now lymtrix
+#
+#   ① User=            跑服务的人。用「谁拥有 /var/www/mysite 里的文件」那个账号
+#                      （服务器上一般是 admin；别用 caddy/nginx，它们读不了配置）
+#   ② WorkingDirectory= 程序所在目录
+#   ③ ExecStart=       同目录下的 server.py，端口要和反向代理里写的那个一致
+#                      （Caddy 里 reverse_proxy /api/* 127.0.0.1:8787 → 这里就用 8787）
+#
+# 想让配置不放在网站目录（更安全）：
+#   ExecStart=... /var/www/mysite/server.py --conf /opt/lymtrix/config.json --port 8787 ...
+#
+# 改完验证：
+#   systemctl status lymtrix --no-pager -n 8
+#   curl -s http://127.0.0.1:8787/api/status
+
+[Unit]
+Description=LYMTRIX 团队工作台
+After=network.target
+
+[Service]
+Type=simple
+User=admin
+WorkingDirectory=/var/www/mysite
+Environment=PYTHONIOENCODING=utf-8
+Environment=TZ=Asia/Shanghai
+ExecStart=/usr/bin/python3 -u /var/www/mysite/server.py --port 8787 --host 127.0.0.1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>管理后台 · LYMTRIX 团队工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6bff'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23fff'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --blue:#2f6bff;--brand1:#3b5bff;--brand2:#7b5cff;
+  --bg:#f3f5f9;--card:#fff;--bd:#ebecf0;--bd2:#dfe3ea;
+  --ink:#101828;--ink2:#475467;--ink3:#98a2b3;--soft:#f6f7fb;--line:#eef0f4;
+  --r:14px;--sh:0 10px 30px -18px rgba(16,24,40,.28);
+  --wml:url("data:image/png;base64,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");
+}
+html[data-theme="dark"]{
+  --bg:#0d1017;--card:#151a22;--bd:#1a1f29;--bd2:#252b36;
+  --ink:#e9edf6;--ink2:#a9b3c4;--ink3:#6f7a8d;--soft:#1b212b;--line:#232a35;
+  --sh:0 10px 30px -18px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 18px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.logo{width:38px;height:44px;flex:0 0 auto;background:var(--ink);
+  -webkit-mask:var(--wml) center/contain no-repeat;mask:var(--wml) center/contain no-repeat}
+.brand b{font-size:19px;letter-spacing:.04em}
+.brand div{font-size:12px;color:var(--ink3);letter-spacing:.18em}
+.spacer{flex:1}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:650;cursor:pointer;
+  background:var(--soft);color:var(--ink2)}
+.btn:hover{background:var(--bd)}
+.btn.p{background:var(--blue);color:#fff}
+.btn.p:hover{filter:brightness(.95)}
+.btn.d{background:#fee4e2;color:#b42318}
+.btn.x{background:transparent;color:#b42318;box-shadow:inset 0 0 0 1px #f3c1bd}
+.btn.x:hover{background:#fee4e2}
+.btn.s{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;
+  padding:5px;margin-bottom:16px;overflow:auto;box-shadow:var(--sh)}
+.tabs button{border:0;background:transparent;color:var(--ink2);font:inherit;font-weight:650;
+  padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--ink);color:var(--card)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;
+  box-shadow:var(--sh);margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:15px}
+.card .sub{color:var(--ink3);font-size:12.5px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--ink3);font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+.mono{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:6px;background:var(--soft);
+  color:var(--ink2);margin-left:6px}
+.tag.g{background:#e7f8ef;color:#067647}
+.tag.r{background:#fee4e2;color:#b42318}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:12.5px;color:var(--ink2);margin:0 0 5px;font-weight:650}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--soft);
+  border:1px solid var(--bd2);border-radius:10px;padding:9px 11px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);background:var(--card)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--ink3);font-size:12.5px}
+.deny{max-width:520px;margin:12vh auto;text-align:center;background:var(--card);border:1px solid var(--bd);
+  border-radius:16px;padding:34px 26px;box-shadow:var(--sh)}
+.deny h2{margin:10px 0 6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#101828;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;transition:.2s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#b42318}
+.dot{width:8px;height:8px;border-radius:50%;background:#12b76a;display:inline-block;margin-right:6px}
+.hide{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo" id="logo"></div>
+    <div class="brand"><b>团队工作台</b><div>LYMTRIX</div></div>
+    <div class="spacer"></div>
+    <a class="btn" href="/">← 回工作台</a>
+    <button class="btn" id="btnTheme">暗色</button>
+    <button class="btn" id="btnOut">退出</button>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="tabs" id="tabs">
+      <button data-t="accounts" class="on">账号</button>
+      <button data-t="members">成员</button>
+      <button data-t="projects">项目</button>
+      <button data-t="online">在线</button>
+      <button data-t="audit">操作记录</button>
+      <button data-t="settings">设置</button>
+    </div>
+    <div id="panel"></div>
+  </div>
+
+  <div id="deny" class="deny hide">
+    <div style="font-size:38px">🔒</div>
+    <h2>只有超级管理员能进</h2>
+    <p class="muted" id="denyMsg">当前登录的账号没有管理权限。</p>
+    <div class="row" style="justify-content:center;margin-top:16px">
+      <a class="btn p" href="/">回工作台</a>
+      <a class="btn" href="/?open=login">换个账号登录</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ME = null, TAB = 'accounts';
+
+/* 主题 */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  try{ localStorage.setItem('wb.theme', t); }catch(e){}
+  $('#btnTheme').textContent = t === 'dark' ? '亮色' : '暗色';
+}
+function curTheme(){ try{ return localStorage.getItem('wb.theme') || 'light'; }catch(e){ return 'light'; } }
+
+function toast(msg, kind){
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (kind === 'err' ? ' err' : '');
+  clearTimeout(t._h); t._h = setTimeout(()=>{ t.className = 'toast'; }, 2600);
+}
+async function api(path, body){
+  const opt = { credentials:'include', headers:{'Content-Type':'application/json'} };
+  if(body !== undefined){ opt.method = 'POST'; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  let j = {};
+  try{ j = await r.json(); }catch(e){ throw new Error('服务没有返回 JSON（' + r.status + '）'); }
+  if(!r.ok || j.ok === false) throw new Error(j.error || ('请求失败 ' + r.status));
+  return j;
+}
+const dateOf = v => {
+  if(v == null) return '';
+  if(typeof v === 'number'){ const d = new Date(v); return isNaN(d) ? '' : d.toISOString().slice(0,10); }
+  return String(v);
+};
+
+/* ---------- 启动 ---------- */
+(async function boot(){
+  applyTheme(curTheme());
+  $('#btnTheme').onclick = ()=> applyTheme(curTheme() === 'dark' ? 'light' : 'dark');
+  $('#btnOut').onclick = async ()=>{ try{ await api('/api/logout', {}); }catch(e){} location.href = '/'; };
+  $('#tabs').onclick = e => {
+    const b = e.target.closest('button[data-t]'); if(!b) return;
+    [...$('#tabs').children].forEach(x=>x.classList.toggle('on', x === b));
+    TAB = b.dataset.t; draw();
+  };
+  try{ ME = await api('/api/me'); }
+  catch(e){
+    // 不再直接跳走：把原因写在页面上，给一个「去登录」（登录完自动回到本页）
+    const h = document.querySelector('#deny h2');
+    if(h) h.textContent = '需要先登录';
+    $('#deny').classList.remove('hide');
+    $('#denyMsg').innerHTML = '这台设备上还没登录，或者登录已经失效（服务重启/在别处登录过）。<br>' +
+      '<a class="btn" style="display:inline-block;margin-top:14px;text-decoration:none" ' +
+      'href="/?open=login&next=/admin.html">去登录</a>';
+    return;
+  }
+  if(ME.role !== '超级管理员'){
+    $('#deny').classList.remove('hide');
+    $('#denyMsg').textContent = `当前登录的是「${ME.name||ME.user}」，角色是${ME.role||'成员'}。`;
+    return;
+  }
+  $('#app').classList.remove('hide');
+  draw();
+})();
+
+function draw(){
+  const el = $('#panel');
+  el.innerHTML = '<div class="card"><div class="muted">加载中…</div></div>';
+  ({ accounts:viewAccounts, members:viewMembers, projects:viewProjects,
+     online:viewOnline, audit:viewAudit, settings:viewSettings }[TAB] || viewAccounts)(el);
+}
+
+/* ---------- 账号 ---------- */
+async function viewAccounts(el){
+  let rows = [], invite = '';
+  try{ const r = await api('/api/accounts'); rows = r.rows || []; invite = r.invite || ''; }
+  catch(e){ el.innerHTML = `<div class="card"><div class="muted">${esc(e.message)}</div></div>`; return; }
+  el.innerHTML = `
+  <div class="card">
+    <h3>账号 <span class="muted">${rows.length} 个</span></h3>
+    <div class="sub">账号名不能改；改名/改角色/停用/重置密码/删除都在这儿。删了不可恢复，只是短期离开建议用「停用」。</div>
+    <table><thead><tr><th>账号</th><th>姓名</th><th>角色</th><th>状态</th><th>最后登录</th><th></th></tr></thead>
+    <tbody>${rows.map(a=>`<tr>
+      <td class="mono">${esc(a.user)}</td>
+      <td>${esc(a.name||'')}</td>
+      <td>${a.role === '超级管理员' ? '超管' : '成员'}</td>
+      <td>${a.state === '停用' ? '<span class="tag r">停用</span>' : '<span class="tag g">在职</span>'}</td>
+      <td class="muted mono">${esc(a.last||'—')}</td>
+      <td style="text-align:right">
+        <button class="btn s" data-act="accedit" data-user="${esc(a.user)}">改</button>
+        <button class="btn s d" data-act="accstate" data-user="${esc(a.user)}" data-state="${a.state==='停用'?'在职':'停用'}">${a.state==='停用'?'启用':'停用'}</button>
+        ${a.user === (ME && ME.user) ? '' : `<button class="btn s x" data-act="accdel" data-user="${esc(a.user)}" data-name="${esc(a.name||a.user)}">删</button>`}
+      </td></tr>`).join('') || '<tr><td colspan="6" class="muted">还没有账号</td></tr>'}</tbody></table>
+  </div>
+  <div class="card">
+    <h3>新建账号</h3>
+    <div class="sub">也可以让对方自己在登录页用邀请码注册（邀请码：<b>${esc(invite)}</b>）。</div>
+    <div class="grid">
+      <div><label>账号 <span class="muted">英文开头 3–20 位</span></label><input id="nu_user" placeholder="zhangsan"></div>
+      <div><label>姓名</label><input id="nu_name" placeholder="张三"></div>
+      <div><label>密码 <span class="muted">≥6 位</span></label><input id="nu_pwd" type="password" placeholder="初始密码"></div>
+      <div><label>角色</label><select id="nu_role"><option>成员</option><option>超级管理员</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn p" id="nu_go">创建账号</button></div>
+  </div>`;
+  $('#nu_go').onclick = async ()=>{
+    const user = $('#nu_user').value.trim(), name = $('#nu_name').value.trim();
+    const password = $('#nu_pwd').value, role = $('#nu_role').value;
+    if(!user || !name || !password) return toast('账号、姓名、密码都要填','err');
+    try{
+      await api('/api/account', {fields:{user, name, password, role, state:'在职'}});
+      toast('建好了 ✓'); draw();
+    }catch(e){ toast(e.message,'err'); }
+  };
+  el.querySelectorAll('[data-act="accstate"]').forEach(b=>{
+    b.onclick = async ()=>{
+      try{
+        await api('/api/account', {fields:{user:b.dataset.user, state:b.dataset.state}});
+        toast('已' + (b.dataset.state === '停用' ? '停用' : '启用')); draw();
+      }catch(e){ toast(e.message,'err'); }
+    };
+  });
+  el.querySelectorAll('[data-act="accdel"]').forEach(b=>{
+    b.onclick = async ()=>{
+      const u = b.dataset.user, nm = b.dataset.name || u;
+      if(!confirm('删除账号「' + nm + '（' + u + '）」？\n\n删了不能恢复；这个人会立刻被踢下线。只是暂时不用，建议改成「停用」。')) return;
+      try{
+        await api('/api/account', {action:'delete', user:u});
+        toast('已删除 ' + u); draw();
+      }catch(e){ toast(e.message,'err'); }
+    };
+  });
+  el.querySelectorAll('[data-act="accedit"]').forEach(b=>{
+    b.onclick = ()=> editAccount(b.dataset.user, rows.find(x=>x.user === b.dataset.user));
+  });
+}
+
+function editAccount(user, a){
+  const el = $('#panel');
+  el.insertAdjacentHTML('afterbegin', `
+  <div class="card" id="acedit">
+    <h3>改账号 · <span class="mono">${esc(user)}</span> <span class="muted">账号名不可改</span></h3>
+    <div class="grid" style="margin-top:12px">
+      <div><label>姓名</label><input id="ae_name" value="${esc(a.name||'')}"></div>
+      <div><label>角色</label><select id="ae_role"><option ${a.role!=='超级管理员'?'selected':''}>成员</option><option ${a.role==='超级管理员'?'selected':''}>超级管理员</option></select></div>
+      <div><label>状态</label><select id="ae_state"><option ${a.state!=='停用'?'selected':''}>在职</option><option ${a.state==='停用'?'selected':''}>停用</option></select></div>
+      <div><label>重置密码 <span class="muted">留空不改</span></label><input id="ae_pwd" type="password" placeholder="新密码"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn p" id="ae_go">保存</button>
+      <button class="btn" id="ae_cancel">取消</button>
+    </div>
+  </div>`);
+  const box = $('#acedit');
+  box.scrollIntoView({block:'start', behavior:'smooth'});
+  $('#ae_cancel').onclick = ()=> box.remove();
+  $('#ae_go').onclick = async ()=>{
+    const f = {user, name:$('#ae_name').value.trim(), role:$('#ae_role').value, state:$('#ae_state').value};
+    const pwd = $('#ae_pwd').value;
+    if(pwd) f.password = pwd;
+    try{ await api('/api/account', {fields:f}); toast('改好了 ✓'); draw(); }
+    catch(e){ toast(e.message,'err'); }
+  };
+}
+
+/* ---------- 成员 ---------- */
+async function viewMembers(el){
+  let rows = [];
+  try{ const b = await api('/api/bootstrap'); rows = (b.data && b.data.members) || []; }
+  catch(e){ el.innerHTML = `<div class="card"><div class="muted">${esc(e.message)}</div></div>`; return; }
+  el.innerHTML = `
+  <div class="card">
+    <h3>成员 <span class="muted">${rows.length} 人</span></h3>
+    <div class="sub">成员名册决定「负责人 / 提交人」下拉里能选到谁。删掉只会从名册移除，不影响账号。</div>
+    <table><thead><tr><th>姓名</th><th>角色</th><th>部门</th><th>邮箱</th><th>状态</th><th></th></tr></thead>
+    <tbody>${rows.map(m=>`<tr>
+      <td>${esc(m.name||'')}</td><td>${esc(m.role||'')}</td><td>${esc(m.dept||'')}</td>
+      <td class="muted">${esc(m.mail||'')}</td><td>${esc(m.status||'在职')}</td>
+      <td style="text-align:right"><button class="btn s d" data-act="mdel" data-name="${esc(m.name||'')}">移除</button></td>
+    </tr>`).join('') || '<tr><td colspan="6" class="muted">名册还是空的</td></tr>'}</tbody></table>
+  </div>
+  <div class="card">
+    <h3>加成员</h3>
+    <div class="grid">
+      <div><label>姓名</label><input id="nm_name" placeholder="张三"></div>
+      <div><label>角色</label><select id="nm_role"><option>成员</option><option>负责人</option></select></div>
+      <div><label>部门</label><input id="nm_dept" placeholder="研发"></div>
+      <div><label>邮箱</label><input id="nm_mail" placeholder="可选"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn p" id="nm_go">加进名册</button></div>
+  </div>`;
+  $('#nm_go').onclick = async ()=>{
+    const name = $('#nm_name').value.trim(); if(!name) return toast('姓名要填','err');
+    try{
+      await api('/api/member', {fields:{name, role:$('#nm_role').value, dept:$('#nm_dept').value.trim(),
+        mail:$('#nm_mail').value.trim(), status:'在职'}});
+      toast('加好了 ✓'); draw();
+    }catch(e){ toast(e.message,'err'); }
+  };
+  el.querySelectorAll('[data-act="mdel"]').forEach(b=>{
+    b.onclick = async ()=>{
+      if(!confirm('从名册移除「' + b.dataset.name + '」？')) return;
+      try{ await api('/api/member', {action:'delete', name:b.dataset.name}); toast('已移除'); draw(); }
+      catch(e){ toast(e.message,'err'); }
+    };
+  });
+}
+
+/* ---------- 项目 ---------- */
+async function viewProjects(el){
+  let rows = [];
+  try{ const b = await api('/api/bootstrap'); rows = (b.data && b.data.projects) || []; }
+  catch(e){ el.innerHTML = `<div class="card"><div class="muted">${esc(e.message)}</div></div>`; return; }
+  el.innerHTML = `
+  <div class="card">
+    <h3>项目 <span class="muted">${rows.length} 个</span></h3>
+    <div class="sub">待办和工作项都挂在项目上，看板可以按项目筛选。</div>
+    <table><thead><tr><th>项目</th><th>负责人</th><th>状态</th><th>起止</th><th>进度</th><th></th></tr></thead>
+    <tbody>${rows.map(p=>`<tr>
+      <td>${esc(p.title||'')}</td><td>${esc(p.owner||'—')}</td><td>${esc(p.status||'')}</td>
+      <td class="muted mono">${esc(dateOf(p.start)||'—')} → ${esc(dateOf(p.end)||'—')}</td>
+      <td class="mono">${p.pct==null?'—':p.pct+'%'}</td>
+      <td style="text-align:right"><button class="btn s d" data-act="pdel" data-title="${esc(p.title||'')}">删</button></td>
+    </tr>`).join('') || '<tr><td colspan="6" class="muted">还没有项目</td></tr>'}</tbody></table>
+  </div>
+  <div class="card">
+    <h3>加项目</h3>
+    <div class="grid">
+      <div><label>项目名</label><input id="pj_title" placeholder="官网改版"></div>
+      <div><label>负责人</label><input id="pj_owner" placeholder="可选"></div>
+      <div><label>状态</label><select id="pj_status"><option>进行中</option><option>已排期</option><option>已暂停</option><option>已完成</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn p" id="pj_go">建项目</button></div>
+  </div>`;
+  $('#pj_go').onclick = async ()=>{
+    const title = $('#pj_title').value.trim(); if(!title) return toast('项目名要填','err');
+    try{
+      await api('/api/project', {fields:{title, owner:$('#pj_owner').value.trim(), status:$('#pj_status').value}});
+      toast('建好了 ✓'); draw();
+    }catch(e){ toast(e.message,'err'); }
+  };
+  el.querySelectorAll('[data-act="pdel"]').forEach(b=>{
+    b.onclick = async ()=>{
+      if(!confirm('删掉项目「' + b.dataset.title + '」？')) return;
+      try{ await api('/api/project', {action:'delete', title:b.dataset.title}); toast('已删除'); draw(); }
+      catch(e){ toast(e.message,'err'); }
+    };
+  });
+}
+
+/* ---------- 在线 ---------- */
+async function viewOnline(el){
+  let rows = [];
+  try{ const r = await api('/api/online', {within:300}); rows = r.rows || []; }
+  catch(e){ el.innerHTML = `<div class="card"><div class="muted">${esc(e.message)}</div></div>`; return; }
+  el.innerHTML = `
+  <div class="card">
+    <h3>在线人员 <span class="muted">最近 5 分钟有操作</span></h3>
+    <div class="sub">点一下刷新。服务重启后会话会清空，需要重新登录。</div>
+    <table><thead><tr><th>姓名</th><th>账号</th><th>角色</th><th>最后动作</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr>
+      <td><span class="dot"></span>${esc(r.name||r.user)}</td>
+      <td class="mono muted">${esc(r.user)}</td>
+      <td>${r.role === '超级管理员' ? '超管' : '成员'}</td>
+      <td class="muted mono">${r.ago < 60 ? r.ago + ' 秒前' : Math.round(r.ago/60) + ' 分钟前'}</td>
+    </tr>`).join('') || '<tr><td colspan="4" class="muted">现在没人在线</td></tr>'}</tbody></table>
+    <div class="row" style="margin-top:12px"><button class="btn p" onclick="draw()">刷新</button></div>
+  </div>`;
+}
+
+/* ---------- 操作记录 ---------- */
+async function viewAudit(el){
+  let rows = [];
+  try{ const r = await api('/api/audit?limit=100'); rows = r.rows || []; }
+  catch(e){ el.innerHTML = `<div class="card"><div class="muted">${esc(e.message)}</div></div>`; return; }
+  el.innerHTML = `
+  <div class="card">
+    <h3>操作记录 <span class="muted">最近 ${rows.length} 条</span></h3>
+    <div class="sub">谁在什么时候改了什么东西。</div>
+    <table><thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>对象</th><th>说明</th></tr></thead>
+    <tbody>${rows.map(a=>`<tr>
+      <td class="muted mono">${esc(a.at||'')}</td><td>${esc(a.who||'')}</td>
+      <td><span class="tag">${esc(a.act||'')}</span></td>
+      <td>${esc(a.kind||'')} ${esc(a.title||'')}</td>
+      <td class="muted">${esc(a.change||'')}</td>
+    </tr>`).join('') || '<tr><td colspan="5" class="muted">还没有记录</td></tr>'}</tbody></table>
+  </div>`;
+}
+
+/* ---------- 设置 ---------- */
+async function viewSettings(el){
+  let st = {};
+  try{ const b = await api('/api/bootstrap'); st = b.settings || {}; }catch(e){}
+  el.innerHTML = `
+  <div class="card">
+    <h3>日志提交时间</h3>
+    <div class="sub">只有在这段时间里，成员才能提交当天日志；负责人不受限。</div>
+    <div class="grid">
+      <div><label>开始</label><input id="st_start" type="time" value="${esc(st.log_start||'21:30')}"></div>
+      <div><label>截止</label><input id="st_end" type="time" value="${esc(st.log_end||'23:59')}"></div>
+      <div><label>过了截止还能补交吗</label><select id="st_strict">
+        <option value="0" ${String(st.strict)==='0'?'selected':''}>能补交</option>
+        <option value="1" ${String(st.strict)!=='0'?'selected':''}>不许补交</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn p" id="st_go">保存</button></div>
+  </div>
+  <div class="card">
+    <h3>备份</h3>
+    <div class="sub">数据全在服务器上的一个库里，删库重来会重新播种 admin/admin123（改过密码就用新密码）。</div>
+    <div class="muted" style="font-size:12.5px;line-height:1.8">
+      备份：SSH 到服务器，<code>cp /var/www/mysite/工作台.db /root/工作台-$(date +%F).db</code><br>
+      密钥：<code>/etc/systemd/system/lymtrix.service.d/key.conf</code> 里的 <code>LYMTRIX_KEY</code> 要和库一起备份
+    </div>
+  </div>`;
+  $('#st_go').onclick = async ()=>{
+    const settings = {log_start:$('#st_start').value, log_end:$('#st_end').value, strict:$('#st_strict').value};
+    try{ await api('/api/settings', {settings}); toast('保存了 ✓'); }
+    catch(e){ toast(e.message,'err'); }
+  };
+}
+</script>
+</body>
+</html>

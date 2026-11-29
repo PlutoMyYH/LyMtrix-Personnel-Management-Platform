@@ -1,0 +1,5 @@
+﻿{
+  "store": "sqlite",
+  "auth": { "invite": "LYMTRIX" },
+  "settings": { "log_start": "21:30", "log_end": "23:59", "strict": "1" }
+}

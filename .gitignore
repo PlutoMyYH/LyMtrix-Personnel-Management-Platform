@@ -1,0 +1,44 @@
+# ── 密钥与配置（绝对不要提交）────────────────────────────
+config.json
+*.config.json
+飞书配置.json
+飞书配置.备份.json
+凭据.txt
+凭据.json
+crypto.key
+*.pem
+*.key
+
+# ── 运行期数据 ───────────────────────────────────────────
+工作台.db
+工作台.db-shm
+工作台.db-wal
+*.db
+*.db-shm
+*.db-wal
+sessions.json
+日报/
+.out/
+
+# ── 打包产物 ─────────────────────────────────────────────
+deploy.zip
+*.zip
+*.exe
+_lib/
+__pycache__/
+*.pyc
+
+# ── 本地/临时 ────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+_seedlog.py
+_*.py
+_*.txt
+_c.css
+_dom*.html
+seed9/
+_lnktest2/

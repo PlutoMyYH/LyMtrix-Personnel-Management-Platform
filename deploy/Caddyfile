@@ -1,0 +1,33 @@
+﻿# 团队工作台 —— Caddy 直接用 IP/端口对外（没有域名时用这份）
+# 放到 /etc/caddy/Caddyfile，然后：
+#   sudo caddy validate --config /etc/caddy/Caddyfile && sudo caddy reload --config /etc/caddy/Caddyfile
+#
+# 注意：这个目录既是网页根、也是 Python 服务的工作目录，
+# 所以 .json / .py / .db / .zip 这些「能被下载就出事」的文件必须挡住。
+
+:8080 {
+    root * /var/www/mysite
+    file_server
+
+    encode zstd gzip
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options SAMEORIGIN
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "geolocation=(), microphone=(), camera=()"
+        -Server
+    }
+
+    # 配置、源码、数据库、打包文件一律 404（含 deploy.zip 与 工作台.db 的 WAL/SHM）
+    @blocked path *.json *.py *.md *.log *.sh *.bat *.ini *.cfg *.env *.bak *.old *.zip *.db *.db-shm *.db-wal *.sqlite *.sqlite3 __pycache__/*
+    respond @blocked "not found" 404
+
+    # /api/* 走接口；/admin 也交给 Python（它会把 admin.html 发出来，并带上 no-store 头）
+    @app path /api/* /admin /admin/
+    reverse_proxy @app 127.0.0.1:8787 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        flush_interval -1
+    }
+}
